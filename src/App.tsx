@@ -10,6 +10,7 @@ import { Experience } from './components/Experience';
 import { Certificates } from './components/Certificates';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { Chatbot } from './components/Chatbot';
 import { skills } from './data/profile';
 import { projects } from './data/projects';
 import { experience } from './data/experience';
@@ -76,6 +77,7 @@ const Site: React.FC = () => {
         ))}
       </main>
       <Footer />
+      <Chatbot />
     </ReactLenis>
   );
 };
