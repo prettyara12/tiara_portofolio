@@ -11,8 +11,9 @@ import { experience } from '../src/data/experience.js';
 import { certificates } from '../src/data/certificates.js';
 
 declare const process: { env: Record<string, string | undefined> };
+declare const console: { error: (...a: unknown[]) => void };
 
-const MODEL = () => process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = () => process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const MAX_TURNS = 12; // messages kept from the conversation
 const MAX_CHARS = 500; // per user message
 
@@ -141,9 +142,8 @@ export async function POST(request: Request): Promise<Response> {
   if (!messages) return json({ error: 'bad_request' }, 400);
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL()}:generateContent`,
-      {
+    const call = () =>
+      fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL()}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
@@ -151,14 +151,22 @@ export async function POST(request: Request): Promise<Response> {
           contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
           generationConfig: {
             temperature: 0.4,
-            maxOutputTokens: 700,
-            thinkingConfig: { thinkingBudget: 0 }
+            maxOutputTokens: 700
           }
         })
-      }
-    );
-    if (res.status === 429) return json({ error: 'busy' }, 429);
-    if (!res.ok) return json({ error: 'upstream' }, 502);
+      });
+    let res = await call();
+    // Gemini sometimes answers 503 "high demand" for a moment; one quick retry usually succeeds.
+    if (res.status === 503) {
+      await new Promise((r) => setTimeout(r, 900));
+      res = await call();
+    }
+    if (res.status === 429 || res.status === 503) return json({ error: 'busy' }, 429);
+    if (!res.ok) {
+      // visible in the server / Vercel function logs only, never sent to the visitor
+      console.error('Gemini error', res.status, (await res.text()).slice(0, 500));
+      return json({ error: 'upstream' }, 502);
+    }
     const data = (await res.json()) as {
       candidates?: { content?: { parts?: { text?: string }[] } }[];
     };

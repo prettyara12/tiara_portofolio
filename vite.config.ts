@@ -8,8 +8,9 @@ const devApi = (env: Record<string, string>): Plugin => ({
   apply: 'serve',
   configureServer(server) {
     server.middlewares.use('/api/chat', async (req, res) => {
-      process.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
-      process.env.GEMINI_MODEL = env.GEMINI_MODEL;
+      // assigning `undefined` to process.env would store the string "undefined"
+      if (env.GEMINI_API_KEY) process.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
+      if (env.GEMINI_MODEL) process.env.GEMINI_MODEL = env.GEMINI_MODEL;
       if (req.method !== 'POST') {
         res.statusCode = 405;
         res.end();
