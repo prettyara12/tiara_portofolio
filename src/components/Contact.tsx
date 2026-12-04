@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { contact } from '../data/profile';
+import { ContactForm } from './ContactForm';
 import { Reveal, Section } from './ui';
 
 const LinkedInIcon: React.FC<{ className?: string }> = ({ className = 'size-4' }) => (
@@ -30,7 +31,17 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'size-4' 
         <stop offset="90%" stopColor="#285AEB" />
       </linearGradient>
     </defs>
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" fill="none" stroke="url(#igGradient)" strokeWidth="2.2" />
+    <rect
+      width="20"
+      height="20"
+      x="2"
+      y="2"
+      rx="5"
+      ry="5"
+      fill="none"
+      stroke="url(#igGradient)"
+      strokeWidth="2.2"
+    />
     <circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#igGradient)" strokeWidth="2.2" />
     <circle cx="17.5" cy="6.5" r="1.2" fill="#d6249f" />
   </svg>
@@ -60,41 +71,49 @@ export const Contact: React.FC<{ index: string }> = ({ index }) => (
       </>
     }
   >
-    <Reveal>
-      <div className="inline-block">
-        <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">Direct Email</p>
-        <a
-          href={`mailto:${contact.email}`}
-          className="group inline-flex items-center gap-3 font-serif text-2xl transition-colors hover:text-accent sm:text-3xl md:text-4xl"
-          aria-label={`Send email to ${contact.email}`}
-        >
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-card/60 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink sm:size-12">
-            <Mail className="size-5 sm:size-6" />
-          </span>
-          <span className="break-all">{contact.email}</span>
-          <ArrowUpRight className="size-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-        </a>
-      </div>
-    </Reveal>
+    <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Reveal>
+          <div className="inline-block">
+            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">Direct Email</p>
+            <a
+              href={`mailto:${contact.email}`}
+              className="group inline-flex items-center gap-3 font-serif text-2xl transition-colors hover:text-accent sm:text-3xl"
+              aria-label={`Send email to ${contact.email}`}
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-card/60 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink sm:size-12">
+                <Mail className="size-5 sm:size-6" />
+              </span>
+              <span className="break-all">{contact.email}</span>
+              <ArrowUpRight className="size-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+            </a>
+          </div>
+        </Reveal>
 
-    {links.length > 0 && (
-      <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-3.5">
-        {links.map(({ label, href, Icon }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-3 rounded-full border border-line bg-card/40 px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:border-accent hover:bg-accent hover:text-accent-ink hover:shadow-sm"
-          >
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-paper p-1 text-ink shadow-2xs transition-colors group-hover:bg-white group-hover:text-accent">
-              <Icon className="size-4" />
-            </span>
-            <span>{label}</span>
-            <ArrowUpRight className="size-3.5 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-ink" />
-          </a>
-        ))}
+        {links.length > 0 && (
+          <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-3.5">
+            {links.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-3 rounded-full border border-line bg-card/40 px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:border-accent hover:bg-accent hover:text-accent-ink hover:shadow-sm"
+              >
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-paper p-1 text-ink shadow-2xs transition-colors group-hover:bg-white group-hover:text-accent">
+                  <Icon className="size-4" />
+                </span>
+                <span>{label}</span>
+                <ArrowUpRight className="size-3.5 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-ink" />
+              </a>
+            ))}
+          </Reveal>
+        )}
+      </div>
+
+      <Reveal delay={0.15}>
+        <ContactForm />
       </Reveal>
-    )}
+    </div>
   </Section>
 );
