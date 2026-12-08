@@ -57,7 +57,7 @@ Studio Analisis menyediakan pembanding sebelum/sesudah, ambang batas probabilita
       'Studio Analisis dengan pembanding sebelum/sesudah, unduh masker PNG, laporan PDF, dan riwayat analisis',
       'Laporan situasi otomatis dan asisten AI Gemini untuk rekomendasi mitigasi, dengan fallback saat API tidak tersedia'
     ],
-    image: '/projects/flooddetec/cover.png',
+    image: '/projects/flooddetec/cover.webp',
     video: '/projects/flooddetec/promo-v2.mp4',
     screenshots: [
       '/projects/flooddetec/screenshots/01-beranda.webp',
