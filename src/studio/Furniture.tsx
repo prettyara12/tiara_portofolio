@@ -466,7 +466,7 @@ export const Clock: React.FC = () => {
 
 export const Portrait: React.FC = () => {
   const setSpot = useStudio((s) => s.setSpot);
-  const [{ tex }] = useFittedTextures(['/head/10_4.webp'], 512);
+  const [{ tex }] = useFittedTextures(['/head/10_8.webp'], 512);
   return (
     <group position={[3.6, 4.3, -5.46]}>
       <Hotspot id="portrait" label="About me" onSelect={() => setSpot('about')} lift={0.05}>

@@ -174,7 +174,7 @@ const AboutPanel: React.FC = () => (
   <>
     <div className="mb-5 flex items-center gap-4">
       <img
-        src="/head/10_4.webp"
+        src="/head/10_8.webp"
         alt=""
         className="size-20 rounded-2xl bg-[var(--studio-accent-soft)] object-cover"
       />

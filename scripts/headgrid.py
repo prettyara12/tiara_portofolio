@@ -24,9 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from cutout import cutout  # noqa: E402
 
-COLS, ROWS = 21, 9  # 2° steps left-right (the main motion), 3.5° up-down
+COLS, ROWS = 21, 17  # 2° steps left-right, 1.75° up-down (odd rows were added later with scripts/headgrid_colab.ipynb)
 YAW, PITCH = 20, 14  # max head turn in degrees (the model's limit is 20)
-SIZE = 800
+SIZE = 640
 SRC = ROOT / 'design-src' / 'cartoon' / 'tiara-cartoon.png'
 RAW = ROOT / 'design-src' / 'cartoon' / 'grid'
 OUT = ROOT / 'public' / 'head'
@@ -61,7 +61,7 @@ def main() -> None:
                                      pupil_y=-pitch * 0.6, src_image=src)
             Image.fromarray(out).save(raw)
             print(f'{raw.stem} {time.time() - t:.1f}s', flush=True)
-        cutout(Image.open(raw)).resize((SIZE, SIZE), Image.LANCZOS).save(OUT / f'{raw.stem}.webp', quality=82, method=6)
+        cutout(Image.open(raw)).resize((SIZE, SIZE), Image.LANCZOS).save(OUT / f'{raw.stem}.webp', quality=75, method=6)
 
 
 if __name__ == '__main__':
