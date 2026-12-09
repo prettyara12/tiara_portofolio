@@ -342,10 +342,12 @@ export const Bookshelf: React.FC = () => {
         {[0.1, 0.95, 1.8, 2.65].map((y, i) => (
           <group key={y}>
             <Box size={[2.2, 0.08, 0.68]} position={[0, y, 0]} color={palette.wood} />
-            <mesh position={[0, y + 0.0, 0.345]}>
-              <planeGeometry args={[0.9, 0.12]} />
-              <meshStandardMaterial map={labels[3 - i]} roughness={0.5} metalness={0.3} />
-            </mesh>
+            {labels[3 - i] && (
+              <mesh position={[0, y + 0.0, 0.345]}>
+                <planeGeometry args={[0.9, 0.12]} />
+                <meshStandardMaterial map={labels[3 - i]} roughness={0.5} metalness={0.3} />
+              </mesh>
+            )}
           </group>
         ))}
         {books.map((b, i) => (

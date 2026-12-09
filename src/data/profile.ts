@@ -30,8 +30,10 @@ export const contact = {
 };
 
 export const skills: SkillGroup[] = [
-  { label: 'Mobile', items: ['React Native', 'Expo', 'React Navigation'] },
-  { label: 'Frontend', items: ['TypeScript', 'JavaScript (ES6+)', 'HTML & CSS', 'Vite'] },
+  {
+    label: 'Frontend & Mobile',
+    items: ['React Native', 'Expo', 'React Navigation', 'TypeScript', 'JavaScript (ES6+)', 'HTML & CSS', 'Vite']
+  },
   { label: 'Backend & Data', items: ['Python', 'Flask (REST)', 'Supabase', 'PostgreSQL'] },
   { label: 'Tools', items: ['Git & GitHub', 'VS Code', 'Figma', 'Postman', 'Android Studio'] }
 ];
