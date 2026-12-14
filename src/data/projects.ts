@@ -2,6 +2,46 @@ import type { Project } from '../types/portfolio';
 
 export const projects: Project[] = [
   {
+    id: 'dentai',
+    title: 'DentAI',
+    summary: 'Platform klinis berbasis web untuk klasifikasi dan lokalisasi 31 kondisi gigi pada radiograf panoramik, dengan Grad-CAM, interpretasi Gemini, dan verifikasi akses dokter.',
+    description: `DentAI adalah sistem klasifikasi dan lokalisasi penyakit gigi pada citra radiograf panoramik (OPG) yang ditujukan bagi dokter gigi terverifikasi sebagai second opinion. Proyek ini dikembangkan sebagai riset Tugas Akhir / Skripsi, dengan aplikasi web Flask yang menjalankan model YOLOv8 berbackbone ResNet-50 (42,3 juta parameter) untuk mendeteksi 31 kelas patologi, restorasi, anomali, dan struktur anatomis gigi beserta bounding box dan skor keyakinannya.
+
+Setiap hasil dilengkapi Grad-CAM per kelas (heatmap dan overlay) agar keputusan model dapat ditelusuri, serta mode komparasi dengan ground truth label YOLO. Citra yang bukan radiograf gigi, termasuk foto berwarna, ditolak otomatis melalui validasi heuristik OpenCV dan Gemini Vision.
+
+Asisten klinis berbasis Google Gemini menyusun interpretasi radiografik, diagnosis banding, dan pertimbangan perawatan, lalu melanjutkannya dalam chat konsultasi berbahasa Indonesia medis. Akses dibatasi untuk dokter: registrasi mewajibkan STR/SIP yang disetujui Administrator melalui dashboard admin, lengkap dengan riwayat pemeriksaan dan riwayat sesi konsultasi per dokter. Sistem ini bukan alat diagnosis definitif, melainkan alat bantu pendukung keputusan.`,
+    year: '2026',
+    role: 'Machine Learning & Fullstack Developer',
+    stack: ['PyTorch', 'YOLOv8', 'ResNet-50', 'Grad-CAM', 'Flask', 'Google Gemini', 'OpenCV', 'Supabase'],
+    highlights: [
+      'Deteksi dan lokalisasi 31 kelas kondisi gigi pada radiograf panoramik dengan YOLOv8 + ResNet-50',
+      'Grad-CAM per kelas (heatmap dan overlay) serta komparasi dengan ground truth label YOLO',
+      'Validasi citra otomatis dengan heuristik OpenCV dan Gemini Vision untuk menolak foto non-radiograf',
+      'Interpretasi klinis dan chat konsultasi berbahasa Indonesia medis dengan Google Gemini',
+      'Registrasi dokter dengan verifikasi STR/SIP dan dashboard Administrator untuk persetujuan akses',
+      'Riwayat pemeriksaan dan sesi konsultasi per dokter, dengan basis data Supabase'
+    ],
+    image: '/projects/dentai/cover.webp',
+    video: '/projects/dentai/promo.mp4',
+    screenshots: [
+      '/projects/dentai/screenshots/01-beranda.webp',
+      '/projects/dentai/screenshots/02-katalog-kondisi.webp',
+      '/projects/dentai/screenshots/03-registrasi-dokter.webp',
+      '/projects/dentai/screenshots/04-unggah-radiograf.webp',
+      '/projects/dentai/screenshots/05-pemindaian-ai.webp',
+      '/projects/dentai/screenshots/06-pratinjau-deteksi.webp',
+      '/projects/dentai/screenshots/07-laporan-pemeriksaan.webp',
+      '/projects/dentai/screenshots/08-matriks-komparasi.webp',
+      '/projects/dentai/screenshots/09-visualisasi-gradcam.webp',
+      '/projects/dentai/screenshots/10-interpretasi-klinis.webp',
+      '/projects/dentai/screenshots/11-konsultasi-ai.webp',
+      '/projects/dentai/screenshots/12-riwayat-pemeriksaan.webp',
+      '/projects/dentai/screenshots/13-dashboard-admin.webp'
+    ],
+    repoUrl: 'https://github.com/prettyara12/Dental-Panoramic-Project',
+    liveUrl: ''
+  },
+  {
     id: 'ballaxy',
     title: 'Ballaxy Game',
     summary: 'Game petualangan 3D roll-a-ball berbasis fisika nyata dengan 7 variasi rintangan dan grafika Universal Render Pipeline.',
